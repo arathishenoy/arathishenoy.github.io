@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arathi Shenoy — Microbiologist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dim: #8B0A1E;
+    --red-glow: rgba(200,16,46,0.18);
+    --black: #0A0A0A;
+    --near-black: #111111;
+    --surface: #161616;
+    --border: #2a2a2a;
+    --text: #E8E8E8;
+    --muted: #888;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── SVG BACKGROUND FLUID SHAPES ── */
+  .fluid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.12;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+
+  .blob-1 {
+    width: 600px; height: 600px;
+    background: var(--red);
+    top: -150px; left: -150px;
+    animation-duration: 20s;
+  }
+  .blob-2 {
+    width: 400px; height: 400px;
+    background: var(--red-dim);
+    top: 40%; right: -100px;
+    animation-duration: 25s;
+    animation-delay: -8s;
+  }
+  .blob-3 {
+    width: 300px; height: 300px;
+    background: #FF3355;
+    bottom: 10%; left: 20%;
+    animation-duration: 22s;
+    animation-delay: -4s;
+  }
+
+  @keyframes drift {
+    0%   { transform: translate(0,0) scale(1); }
+    33%  { transform: translate(30px,-40px) scale(1.05); }
+    66%  { transform: translate(-20px,30px) scale(0.95); }
+    100% { transform: translate(10px,-20px) scale(1.02); }
+  }
+
+  /* ── LAYOUT ── */
+  .page { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 8vw 60px;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 8vw; right: 8vw;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 28px;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    position: relative;
+  }
+
+  .hero-name span {
+    color: var(--red);
+    display: block;
+  }
+
+  /* Fluid SVG underline */
+  .hero-name-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .fluid-line {
+    position: absolute;
+    bottom: -8px; left: 0;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .hero-tagline {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 2.5vw, 28px);
+    color: var(--muted);
+    margin-top: 32px;
+    max-width: 520px;
+    line-height: 1.5;
+  }
+
+  .hero-tagline em {
+    color: var(--text);
+    font-style: normal;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    margin-top: 52px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-meta-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .hero-meta-val {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .hero-cta {
+    margin-top: 56px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    border: 1px solid var(--red);
+  }
+  .btn-primary:hover { background: #e0122f; border-color: #e0122f; transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--red); color: var(--red); }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 8vw;
+    position: relative;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+
+  .section-label-text {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 80px);
+    color: var(--white);
+    line-height: 0.95;
+    margin-bottom: 16px;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-body {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #aaa;
+  }
+
+  .about-body strong { color: var(--text); font-weight: 500; }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--red); }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--red);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .stat-card:hover::before { opacity: 1; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--red);
+    line-height: 1;
+  }
+
+  .stat-desc {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── SKILLS ── */
+  .skills-section { background: var(--near-black); }
+
+  .skills-clusters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .skill-cluster {
+    border: 1px solid var(--border);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .skill-cluster:hover { border-color: var(--red); }
+
+  .skill-cluster-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 20px;
+  }
+
+  .skill-cluster-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    font-size: 11px;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 1px;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+
+  .skill-cluster:hover .skill-tag {
+    border-color: rgba(200,16,46,0.4);
+    color: var(--text);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 2px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--red), transparent);
+  }
+
+  .timeline-item {
+    padding-left: 40px;
+    padding-bottom: 60px;
+    position: relative;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -5px; top: 6px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--black);
+    box-shadow: 0 0 0 1px var(--red);
+  }
+
+  .timeline-date {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  .timeline-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .timeline-org {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .timeline-bullets li {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .timeline-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-size: 12px;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .ach-card {
+    background: var(--surface);
+    padding: 40px 32px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .ach-card:hover { border-color: var(--red); }
+
+  .ach-card-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 16px;
+    transition: color 0.2s;
+  }
+
+  .ach-card:hover .ach-card-year { color: rgba(200,16,46,0.25); }
+
+  .ach-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .ach-card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── LANGUAGES ── */
+  .lang-section { background: var(--near-black); }
+
+  .lang-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .lang-pill {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    padding: 12px 28px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.25s;
+    cursor: default;
+  }
+
+  .lang-pill:hover {
+    border-color: var(--red);
+    color: var(--white);
+    background: rgba(200,16,46,0.07);
+  }
+
+  /* ── CONTACT / FOOTER ── */
+  .contact-section {
+    padding: 100px 8vw 80px;
+    position: relative;
+    text-align: center;
+  }
+
+  .contact-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 8vw; right: 8vw;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+  }
+
+  .contact-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 110px);
+    color: var(--white);
+    line-height: 0.9;
+    margin-bottom: 32px;
+  }
+
+  .contact-big span { color: var(--red); }
+
+  .contact-email {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .contact-email a {
+    color: var(--red);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-email a:hover { color: #ff3355; }
+
+  .footer-line {
+    margin-top: 80px;
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── FLUID SVG DIVIDER ── */
+  .wave-divider { display: block; width: 100%; overflow: hidden; line-height: 0; }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    section { padding: 72px 6vw; }
+    .hero { padding: 80px 6vw 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Fluid background blobs -->
+<div class="fluid-bg">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div class="page">
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <p class="hero-eyebrow">Microbiologist &amp; Molecular Biologist</p>
+    <div class="hero-name-wrap">
+      <h1 class="hero-name">
+        Arathi<span>Shenoy</span>
+      </h1>
+      <!-- Fluid SVG underline -->
+      <svg class="fluid-line" viewBox="0 0 400 18" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="14">
+        <path d="M0 9 Q50 2, 100 9 Q150 16, 200 9 Q250 2, 300 9 Q350 16, 400 9" stroke="#C8102E" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <animate attributeName="d" dur="4s" repeatCount="indefinite"
+            values="M0 9 Q50 2, 100 9 Q150 16, 200 9 Q250 2, 300 9 Q350 16, 400 9;
+                    M0 9 Q50 16, 100 9 Q150 2, 200 9 Q250 16, 300 9 Q350 2, 400 9;
+                    M0 9 Q50 2, 100 9 Q150 16, 200 9 Q250 2, 300 9 Q350 16, 400 9"/>
+        </path>
+      </svg>
+    </div>
+
+    <p class="hero-tagline">
+      2+ years investigating <em>how cells resist, respond, and adapt</em> — from tuberculosis outer-membrane proteins to bacteriophage polymerases.
+    </p>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Education</span>
+        <span class="hero-meta-val">BS-MS · IISER Bhopal</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">CGPA</span>
+        <span class="hero-meta-val">8.32 / 10</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Based In</span>
+        <span class="hero-meta-val">Kerala, India</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Graduation</span>
+        <span class="hero-meta-val">July 2025</span>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="mailto:arathis20@iiserb.ac.in" class="btn btn-primary">Get in touch</a>
+      <a href="https://linkedin.com/in/arathi-shenoy" class="btn btn-ghost" target="_blank">LinkedIn →</a>
+    </div>
+  </section>
+
+  <!-- FLUID WAVE -->
+  <svg class="wave-divider" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="60">
+    <path d="M0 30 Q180 0, 360 30 Q540 60, 720 30 Q900 0, 1080 30 Q1260 60, 1440 30 L1440 60 L0 60 Z" fill="#161616" opacity="0.4"/>
+  </svg>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="section-label">
+      <span class="section-label-text">About</span>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <h2 class="section-title">Science at the<br>molecular level.</h2>
+        <p class="about-body" style="margin-top:24px;">
+          I'm a microbiology and molecular biology postgraduate who has spent two-plus years tracing the invisible conversations between <strong>pathogens and host cells</strong>. From decoding how <em>Salmonella typhimurium</em> manipulates macrophages to characterising the polymerases of D29 bacteriophage, my work sits at the intersection of biochemistry, cell biology, and structural analysis.
+          <br><br>
+          I am drawn to questions where the answer requires both <strong>rigorous experimental design</strong> and the patience to troubleshoot until the data speaks clearly.
+        </p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num">5+</div>
+          <div class="stat-desc">Research projects across premier institutes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2+</div>
+          <div class="stat-desc">Years hands-on lab experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-desc">Institutions: IISER, IISc, CSIR-IGIB, CSIR-NIIST</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">IAS</div>
+          <div class="stat-desc">FAST-SF Fellow — Indian Academy of Sciences</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SKILLS ── -->
+  <section id="skills" class="skills-section">
+    <div class="section-label">
+      <span class="section-label-text">Capabilities</span>
+    </div>
+    <h2 class="section-title reveal">What I bring<br>to the bench.</h2>
+    <div class="skills-clusters reveal" style="margin-top:48px;">
+
+      <div class="skill-cluster">
+        <svg class="skill-cluster-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="22" stroke="#C8102E" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="8" fill="#C8102E" opacity="0.3"/>
+          <circle cx="24" cy="24" r="3" fill="#C8102E"/>
+          <line x1="24" y1="2" x2="24" y2="16" stroke="#C8102E" stroke-width="1.2"/>
+          <line x1="24" y1="32" x2="24" y2="46" stroke="#C8102E" stroke-width="1.2"/>
+          <line x1="2" y1="24" x2="16" y2="24" stroke="#C8102E" stroke-width="1.2"/>
+          <line x1="32" y1="24" x2="46" y2="24" stroke="#C8102E" stroke-width="1.2"/>
+        </svg>
+        <div class="skill-cluster-name">Cell &amp; Molecular Biology</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Mammalian Cell Culture</span>
+          <span class="skill-tag">Host-Pathogen Assays</span>
+          <span class="skill-tag">PCR / qPCR</span>
+          <span class="skill-tag">Cloning</span>
+          <span class="skill-tag">SDS-PAGE</span>
+          <span class="skill-tag">Western Blot</span>
+          <span class="skill-tag">Protein Expression</span>
+          <span class="skill-tag">Protein Purification</span>
+        </div>
+      </div>
+
+      <div class="skill-cluster">
+        <svg class="skill-cluster-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="20" width="40" height="8" rx="2" stroke="#C8102E" stroke-width="1.5"/>
+          <circle cx="24" cy="14" r="6" stroke="#C8102E" stroke-width="1.5"/>
+          <line x1="24" y1="28" x2="24" y2="44" stroke="#C8102E" stroke-width="1.2"/>
+          <circle cx="12" cy="36" r="3" stroke="#C8102E" stroke-width="1.2"/>
+          <circle cx="36" cy="36" r="3" stroke="#C8102E" stroke-width="1.2"/>
+        </svg>
+        <div class="skill-cluster-name">Imaging &amp; Protein</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Flow Cytometry</span>
+          <span class="skill-tag">Confocal Microscopy</span>
+          <span class="skill-tag">Biochemical Assays</span>
+          <span class="skill-tag">Sample Preparation</span>
+          <span class="skill-tag">Nanobody Folding</span>
+          <span class="skill-tag">Chaperone-Assisted Folding</span>
+        </div>
+      </div>
+
+      <div class="skill-cluster">
+        <svg class="skill-cluster-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="4" width="32" height="40" rx="2" stroke="#C8102E" stroke-width="1.5"/>
+          <line x1="14" y1="14" x2="34" y2="14" stroke="#C8102E" stroke-width="1.2"/>
+          <line x1="14" y1="20" x2="34" y2="20" stroke="#C8102E" stroke-width="1.2"/>
+          <line x1="14" y1="26" x2="26" y2="26" stroke="#C8102E" stroke-width="1.2"/>
+          <line x1="14" y1="32" x2="30" y2="32" stroke="#C8102E" stroke-width="1.2"/>
+        </svg>
+        <div class="skill-cluster-name">Lab Standards &amp; Data</div>
+        <div class="skill-tags">
+          <span class="skill-tag">GLP / GMP</span>
+          <span class="skill-tag">SOP Workflows</span>
+          <span class="skill-tag">Aseptic Technique</span>
+          <span class="skill-tag">Prism</span>
+          <span class="skill-tag">MS Excel</span>
+          <span class="skill-tag">Statistical Analysis</span>
+          <span class="skill-tag">Reproducibility</span>
+        </div>
+      </div>
+
+      <div class="skill-cluster">
+        <svg class="skill-cluster-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="8" width="36" height="28" rx="2" stroke="#C8102E" stroke-width="1.5"/>
+          <polyline points="12,30 20,18 28,24 36,14" stroke="#C8102E" stroke-width="1.5" fill="none"/>
+          <line x1="18" y1="36" x2="30" y2="36" stroke="#C8102E" stroke-width="1.5"/>
+          <line x1="24" y1="36" x2="24" y2="42" stroke="#C8102E" stroke-width="1.5"/>
+        </svg>
+        <div class="skill-cluster-name">Computational</div>
+        <div class="skill-tags">
+          <span class="skill-tag">R</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Linux / Bash</span>
+          <span class="skill-tag">Data Visualisation</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── EXPERIENCE ── -->
+  <section id="experience">
+    <div class="section-label">
+      <span class="section-label-text">Research Experience</span>
+    </div>
+    <h2 class="section-title reveal">Five labs.<br>One thread.</h2>
+    <div class="timeline reveal" style="margin-top: 60px;">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">Jan 2025 – Aug 2025</p>
+        <h3 class="timeline-role">Gp44, a Putative DNA Polymerase of D29 Bacteriophage</h3>
+        <p class="timeline-org">IISER Bhopal, India</p>
+        <ul class="timeline-bullets">
+          <li>Performed enzymatic assays ensuring reproducibility and accuracy.</li>
+          <li>Standardized assay conditions and conducted cloning, protein expression, and purification workflows.</li>
+          <li>Troubleshot experimental inconsistencies and optimized protocols iteratively.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">Jul 2024 – Dec 2024</p>
+        <h3 class="timeline-role">Outer-Membrane Proteins of <em style="font-family:'DM Serif Display',serif; color: var(--text);">M. tuberculosis</em></h3>
+        <p class="timeline-org">IISER Bhopal, India</p>
+        <ul class="timeline-bullets">
+          <li>Constructed and validated gene libraries for protein expression studies.</li>
+          <li>Performed Western blotting and confocal microscopy for structural and functional characterization.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">May 2024 – Jul 2024</p>
+        <h3 class="timeline-role">Nanobody Folding &amp; Chaperone-Assisted Protein Folding in <em style="font-family:'DM Serif Display',serif;color:var(--text);">E. coli</em></h3>
+        <p class="timeline-org">CSIR-IGIB, Delhi — IAS FAST-SF Fellow</p>
+        <ul class="timeline-bullets">
+          <li>Conducted PCR, cloning, SDS-PAGE, and flow cytometry experiments.</li>
+          <li>Selected for highly competitive IAS Summer Fellowship.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">May 2023 – Jul 2023</p>
+        <h3 class="timeline-role">Biosurfactant Production from <em style="font-family:'DM Serif Display',serif;color:var(--text);">Bacillus</em> sp.</h3>
+        <p class="timeline-org">CSIR-NIIST, India</p>
+        <ul class="timeline-bullets">
+          <li>Isolated and screened bacterial strains; optimized fermentation parameters.</li>
+          <li>Performed emulsification index and oil displacement analytical assays.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">May 2022 – Jul 2022</p>
+        <h3 class="timeline-role"><em style="font-family:'DM Serif Display',serif;color:var(--text);">Salmonella typhimurium</em>–Macrophage Interaction</h3>
+        <p class="timeline-org">IISc Bangalore, India</p>
+        <ul class="timeline-bullets">
+          <li>Performed mammalian cell culture and host-pathogen interaction assays under aseptic conditions.</li>
+          <li>Assisted in sample preparation and molecular analyses within a high-throughput research environment.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FLUID WAVE 2 -->
+  <svg class="wave-divider" viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="60">
+    <path d="M0 30 Q360 60, 720 30 Q1080 0, 1440 30 L1440 60 L0 60 Z" fill="#161616" opacity="0.5"/>
+  </svg>
+
+  <!-- ── ACHIEVEMENTS ── -->
+  <section id="achievements" class="skills-section">
+    <div class="section-label">
+      <span class="section-label-text">Recognition</span>
+    </div>
+    <h2 class="section-title reveal">Earned, not<br>assumed.</h2>
+    <div class="ach-grid reveal" style="margin-top:48px;">
+      <div class="ach-card">
+        <div class="ach-card-year">2024</div>
+        <div class="ach-card-title">IAS FAST-SF Summer Research Fellowship</div>
+        <div class="ach-card-desc">Awarded by the Indian Academy of Sciences (IASc-INSA-NASI) to conduct research at CSIR-Institute of Genomics and Integrative Biology, Delhi.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-card-year">2021</div>
+        <div class="ach-card-title">Department Representative</div>
+        <div class="ach-card-desc">Elected to coordinate student-faculty communications and academic initiatives at IISER Bhopal, fostering collaborative academic culture.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-card-year">2025</div>
+        <div class="ach-card-title">Molecular Biology Tutor</div>
+        <div class="ach-card-desc">Delivering structured sessions on molecular and cell biology, simplifying complex concepts and improving student comprehension.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LANGUAGES ── -->
+  <section id="languages" class="lang-section">
+    <div class="section-label">
+      <span class="section-label-text">Languages</span>
+    </div>
+    <h2 class="section-title reveal">Five voices.</h2>
+    <div class="lang-row reveal" style="margin-top:40px;">
+      <div class="lang-pill">English</div>
+      <div class="lang-pill">Malayalam</div>
+      <div class="lang-pill">Hindi</div>
+      <div class="lang-pill">Tamil</div>
+      <div class="lang-pill">Konkani</div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section class="contact-section" id="contact">
+    <h2 class="contact-big reveal">Let's discover<br><span>the mysteries</span><br>of Life.</h2>
+    <p class="contact-email reveal">Reach out at <a href="mailto:arathis20@iiserb.ac.in">arathis20@iiserb.ac.in</a> or call <a href="tel:+919778388681">+91 97783 88681</a></p>
+    <div class="hero-cta" style="justify-content:center;" class="reveal">
+      <a href="mailto:arathis20@iiserb.ac.in" class="btn btn-primary">Send an email</a>
+      <a href="https://linkedin.com/in/arathi-shenoy" class="btn btn-ghost" target="_blank">View LinkedIn →</a>
+    </div>
+    <p class="footer-line">© 2025 Arathi Shenoy · Kerala, India · Built with purpose.</p>
+  </section>
+
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children
+  document.querySelectorAll('.skills-clusters, .ach-grid, .stat-grid, .lang-row').forEach(container => {
+    Array.from(container.children).forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.1}s`;
+    });
+  });
+</script>
+</body>
+</html>
